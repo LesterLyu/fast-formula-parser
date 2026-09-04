@@ -77,5 +77,13 @@ module.exports = {
         'hello + 1': 7001,
         '_xlnm.print_titles': 'Vegetables',
     },
+    // GH-39: a decimal with no digit before the point used to fail to parse
+    // even though Excel accepts it same as a leading zero would.
+    'Decimal Without Leading Zero': {
+        '50*.85': 42.5,
+        '50*0.85': 42.5,
+        '.5+.5': 1,
+        '3.': 3,
+    },
 
 };

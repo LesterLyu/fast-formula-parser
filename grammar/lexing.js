@@ -59,7 +59,10 @@ const Cell = createToken({
 
 const Number = createToken({
     name: 'Number',
-    pattern: /[0-9]+[.]?[0-9]*([eE][+\-][0-9]+)?/
+    // Excel accepts a decimal with no digit before the point (e.g. .85), not just
+    // ones with no digit after it (e.g. 50.), so the integer part has to be optional
+    // too as long as there's at least one digit somewhere in the mantissa.
+    pattern: /(?:[0-9]+[.]?[0-9]*|[.][0-9]+)([eE][+\-][0-9]+)?/
 });
 
 const Boolean = createToken({
